@@ -1015,8 +1015,8 @@
                   </div>
                  </div>
                 </div>
-                <div class="DF_utQ _0xkaeQ" id="LBxCHtj9lB0BRJW9" style="width: 320.587px; height: 68.6709px; transform: translate(257.328px, 573.522px);">
-                 <div class="aF9o6Q _0yZ6Qg" style="writing-mode: horizontal-tb; width: 320.587px; height: 68.6709px;">
+                <div class="DF_utQ _0xkaeQ" id="LBxCHtj9lB0BRJW9" style="width: 345px; height: 68.6709px; transform: translate(257.328px, 573.522px);">
+                 <div class="aF9o6Q _0yZ6Qg" style="writing-mode: horizontal-tb; width: 345px; height: 68.6709px;">
                   <div class="AModoQ">
                    <div class="u39wDw">
                     <svg class="IJanIQ">
@@ -1447,21 +1447,6 @@
                           <div class="NI12hw _4UrDqA">
                            <video class="FLDMzw _4UrDqA Zmd7Ig BVJWuA" disablepictureinpicture="" playsinline="" preload="metadata" src="https://ananya-gamma.vercel.app/_assets/video/8a385f19ad4a647d3fbe5c5c638e62c4.mp4">
                            </video>
-                           <div class="selectextShadowHost">
-                            <template shadowrootmode="open">
-                             <div id="videoOverlay" style="width: 611.737px; height: 344.1px; position: absolute; z-index: auto; top: 7.38925px; left: 0.012px; --sliderTransition: .4s;">
-                              <div id="cornerWrapper" style="top: 10px; left: 10px;">
-                               <label class="switch" click="true" id="outerToggle" mousedown="true" mouseup="true">
-                                <input id="selecTextToggle" type="checkbox"/>
-                                <span class="slider round">
-                                </span>
-                               </label>
-                              </div>
-                             </div>
-                             <link href="chrome-extension://gkkdmjjodidppndkbkhhknakbeflbomf/shadow.css" rel="stylesheet" type="text/css"/>
-                             <link href="chrome-extension://gkkdmjjodidppndkbkhhknakbeflbomf/login.css" rel="stylesheet" type="text/css"/>
-                            </template>
-                           </div>
                           </div>
                          </div>
                         </div>
@@ -9299,6 +9284,172 @@
            });
        });
    });
+  </script>
+  <script>
+   document.addEventListener('DOMContentLoaded', () => {
+       document.querySelectorAll('a[href^="#page-"]').forEach(anchor => {
+           anchor.addEventListener('click', function (e) {
+               e.preventDefault();
+               const pageId = this.getAttribute('href').substring(1);
+               let targetText = "";
+               if (pageId === "page-1") targetText = "Influencer";
+               else if (pageId === "page-3") targetText = "Seo";
+               else if (pageId === "page-4") targetText = "Social";
+               else if (pageId === "page-5") targetText = "Design";
+               else if (pageId === "page-0") {
+                   window.scrollTo({ top: 0, behavior: 'smooth' });
+                   return;
+               }
+
+               if (targetText) {
+                   const spans = Array.from(document.querySelectorAll('span.a_GcMg, p.a_GcMg, div.a_GcMg'));
+                   const targetEl = spans.find(span => span.textContent.trim() === targetText);
+                   if (targetEl) {
+                       const top = targetEl.getBoundingClientRect().top + window.scrollY;
+                       window.scrollTo({
+                           top: top - 50,
+                           behavior: 'smooth'
+                       });
+                   }
+               }
+           });
+       });
+   });
+  </script>
+  <script>
+    // === Custom Hover Video Controls (YouTube-style) ===
+    // Hover a video (phone / MacBook mockups) to reveal a functional control bar:
+    // play/pause, seek slider with time display, mute/unmute. Videos stay muted by default.
+    document.addEventListener("DOMContentLoaded", function () {
+        var VC_SVG = {
+            play: '<svg viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14z"/></svg>',
+            pause: '<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
+            volOn: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.6 12a4.6 4.6 0 0 0-2.6-4.1v8.2A4.6 4.6 0 0 0 16.6 12z"/><path d="M14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>',
+            volOff: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M18.4 12 l2.8,-2.8 l-1.4,-1.4 l-2.8,2.8 l-2.8,-2.8 l-1.4,1.4 l2.8,2.8 l-2.8,2.8 l1.4,1.4 l2.8,-2.8 l2.8,2.8 l1.4,-1.4 z"/></svg>'
+        };
+
+        function vcFmt(t) {
+            if (!isFinite(t)) return "0:00";
+            t = Math.max(0, Math.floor(t));
+            return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+        }
+
+        document.querySelectorAll("video").forEach(function (video) {
+            // Wrap the video in a positioned, hit-testable container.
+            // (.NI12hw ancestors are pointer-events:none, so .vc-wrap re-enables mouse events.)
+            var wrap = document.createElement("div");
+            wrap.className = "vc-wrap";
+            video.parentNode.insertBefore(wrap, video);
+            wrap.appendChild(video);
+
+            // Default state: muted autoplay
+            video.muted = true;
+            video.defaultMuted = true;
+
+            // Build the control bar
+            var controls = document.createElement("div");
+            controls.className = "vc-controls";
+
+            var playBtn = document.createElement("button");
+            playBtn.className = "vc-btn vc-play";
+            playBtn.type = "button";
+            playBtn.setAttribute("aria-label", "Play or pause");
+
+            var cur = document.createElement("span");
+            cur.className = "vc-time";
+            cur.textContent = "0:00";
+
+            var slider = document.createElement("input");
+            slider.className = "vc-slider";
+            slider.type = "range";
+            slider.min = "0";
+            slider.max = "1000";
+            slider.value = "0";
+            slider.step = "1";
+            slider.setAttribute("aria-label", "Seek");
+
+            var dur = document.createElement("span");
+            dur.className = "vc-time";
+            dur.textContent = "0:00";
+
+            var muteBtn = document.createElement("button");
+            muteBtn.className = "vc-btn vc-mute";
+            muteBtn.type = "button";
+            muteBtn.setAttribute("aria-label", "Mute or unmute");
+
+            controls.appendChild(playBtn);
+            controls.appendChild(cur);
+            controls.appendChild(slider);
+            controls.appendChild(dur);
+            controls.appendChild(muteBtn);
+            wrap.appendChild(controls);
+
+            var seeking = false;
+
+            function syncPlayBtn() {
+                playBtn.innerHTML = video.paused ? VC_SVG.play : VC_SVG.pause;
+            }
+            function syncMuteBtn() {
+                muteBtn.innerHTML = video.muted ? VC_SVG.volOff : VC_SVG.volOn;
+            }
+
+            playBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                if (video.paused) { video.play(); } else { video.pause(); }
+            });
+
+            muteBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
+                video.muted = !video.muted;
+            });
+
+            slider.addEventListener("pointerdown", function () { seeking = true; });
+            slider.addEventListener("input", function (e) {
+                e.stopPropagation();
+                if (isFinite(video.duration) && video.duration > 0) {
+                    video.currentTime = (slider.value / 1000) * video.duration;
+                    cur.textContent = vcFmt(video.currentTime);
+                }
+            });
+            ["change", "pointerup"].forEach(function (ev) {
+                slider.addEventListener(ev, function () { seeking = false; });
+            });
+            slider.addEventListener("click", function (e) { e.stopPropagation(); });
+
+            video.addEventListener("loadedmetadata", function () {
+                dur.textContent = vcFmt(video.duration);
+            });
+            video.addEventListener("timeupdate", function () {
+                if (!seeking && isFinite(video.duration) && video.duration > 0) {
+                    slider.value = String(Math.round((video.currentTime / video.duration) * 1000));
+                }
+                cur.textContent = vcFmt(video.currentTime);
+            });
+            video.addEventListener("play", syncPlayBtn);
+            video.addEventListener("pause", syncPlayBtn);
+            video.addEventListener("volumechange", syncMuteBtn);
+
+            // Clicking the video itself toggles play/pause, like YouTube
+            video.addEventListener("click", function () {
+                if (video.paused) { video.play(); } else { video.pause(); }
+            });
+
+            // Touch devices: tap reveals controls for 3 seconds
+            var touchTimer;
+            wrap.addEventListener("touchstart", function () {
+                wrap.classList.add("vc-touched");
+                clearTimeout(touchTimer);
+                touchTimer = setTimeout(function () { wrap.classList.remove("vc-touched"); }, 3000);
+            }, { passive: true });
+
+            // Initialize in case metadata is already available
+            if (isFinite(video.duration) && video.duration > 0) {
+                dur.textContent = vcFmt(video.duration);
+            }
+            syncPlayBtn();
+            syncMuteBtn();
+        });
+    });
   </script>
  </body>
 </html>
